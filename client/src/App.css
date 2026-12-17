@@ -1,0 +1,25 @@
+/* App-specific styles */
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove default app styles that conflict with our design system */
+.app-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: inherit;
+}
+
+/* Ensure smooth transitions for theme changes */
+.app-container * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: var(--animation-duration, 300ms);
+  transition-timing-function: ease-in-out;
+}

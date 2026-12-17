@@ -1,0 +1,525 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme Colors (Discord Inspired) */
+    --color-background: #efeae2; /* Signature Beige Background */
+    --color-surface: #ffffff; /* Sidebar White */
+    --color-surface-variant: #f0f2f5; /* Light Grey for inputs/hover */
+    --color-surface-hover: #e9edef;
+    --color-surface-active: #d1d7db;
+    --color-border: #e9edef;
+    --color-border-variant: #d1d7db;
+
+    /* Text */
+    --color-text-primary: #111b21;
+    --color-text-secondary: #54656f;
+    --color-text-tertiary: #8696a0;
+    --color-text-inverse: #ffffff;
+
+    /* Brand/Accent - Discord Blurple */
+    --color-primary-50: #f0f1ff;
+    --color-primary-100: #e0e3ff;
+    --color-primary-200: #c7ccff;
+    --color-primary-300: #a5adff;
+    --color-primary-400: #8891ff;
+    --color-primary-500: #5865f2; /* Discord Blurple */
+    --color-primary-600: #4752c4;
+    --color-primary-700: #3c45a5;
+    --color-primary-800: #343b8f;
+    --color-primary-900: #2e3475;
+
+    /* Legacy support */
+    --color-accent: var(--color-primary-500);
+    --gradient-from: var(--color-primary-500);
+    --gradient-to: var(--color-primary-600);
+
+    /* Bubble Colors */
+    --bubble-sent-bg: #d9fdd3;
+    --bubble-sent-text: #111b21;
+    --bubble-received-bg: #ffffff;
+    --bubble-received-text: #111b21;
+
+    /* Semantic Compatibility */
+    --color-secondary-500: #eb459e;
+    --color-success-500: #3ba55d; /* Discord Green */
+    --color-warning-500: #f0b132;
+    --color-error-500: #f15c6d;
+
+    /* Discord-specific customization variables */
+    --wa-bg-deep: #efeae2;
+    --wa-sidebar: #ffffff;
+    --wa-active: #f0f2f5;
+    --wa-green: #3ba55d; /* Discord Green */
+    --wa-bubble-out: #5865f2; /* Discord Blurple */
+    --wa-bubble-in: #ffffff;
+    --wa-text-primary: #111b21;
+    --wa-text-secondary: #54656f;
+    --wa-doodle-opacity: 0.4;
+    --color-wa-teal: #00a884;
+  }
+
+  /* Dark Theme - Discord Standard Dark */
+  .dark {
+    /* Brand Colors - Discord Blurple */
+    --color-primary-500: #5865f2;
+    --color-primary-600: #4752c4;
+    --color-primary-700: #3c45a5;
+    --color-primary-400: #7983f5;
+    --color-primary-300: #949cf7;
+
+    /* Discord Dark Theme Colors (#36393F) */
+    --color-background: #313338; /* Discord Chat BG */
+    --color-surface: #2b2d31; /* Discord Sidebar */
+    --color-surface-variant: #1e1f22; /* Discord Top Bar */
+    --color-surface-hover: #35373c;
+    --color-surface-active: #404249;
+    --color-border: #26272b;
+    --color-border-variant: #3f4147;
+    --color-text-primary: #f2f3f5;
+    --color-text-secondary: #b5bac1;
+    --color-text-tertiary: #80848e;
+    --color-text-inverse: #060607;
+
+    /* Message Bubbles */
+    --bubble-sent-bg: #5865f2;
+    --bubble-sent-text: #ffffff;
+    --bubble-received-bg: #2b2d31;
+    --bubble-received-text: #f2f3f5;
+
+    /* Accent Colors */
+    --color-accent: #5865f2;
+    --gradient-from: #5865f2;
+    --gradient-to: #4752c4;
+
+    /* Success/Error colors */
+    --color-success-500: #3ba55d;
+    --color-error-500: #ed4245;
+    --color-warning-500: #faa61a;
+
+    /* Legacy variables */
+    --wa-bg-deep: #1e1f22;
+    --wa-sidebar: #2b2d31;
+    --wa-active: #404249;
+    --wa-green: #3ba55d;
+    --wa-bubble-out: #5865f2;
+    --wa-bubble-in: #2b2d31;
+    --wa-text-primary: #f2f3f5;
+    --wa-text-secondary: #b5bac1;
+  }
+
+  /* Midnight Theme - Discord Midnight (Darker Gray) */
+  .midnight {
+    /* Brand Colors - Discord Blurple */
+    --color-primary-500: #5865f2;
+    --color-primary-600: #4752c4;
+    --color-accent: var(--color-primary-500);
+
+    /* Midnight Colors - Darker than Dark */
+    --color-background: #1e1f22; /* Darker background */
+    --color-surface: #232428; /* Slightly lighter surface */
+    --color-surface-variant: #17181a; /* Darkest elements */
+    --color-surface-hover: #2a2b30;
+    --color-surface-active: #35363c;
+    --color-border: #17181a;
+    --color-border-variant: #2a2b30;
+
+    /* Text - Same as Dark */
+    --color-text-primary: #f2f3f5;
+    --color-text-secondary: #b5bac1;
+    --color-text-tertiary: #80848e;
+    --color-text-inverse: #000000;
+
+    /* Bubbles */
+    --bubble-sent-bg: #5865f2;
+    --bubble-sent-text: #ffffff;
+    --bubble-received-bg: #232428;
+    --bubble-received-text: #f2f3f5;
+
+    /* Success/Error */
+    --color-success-500: #3ba55d;
+    --color-error-500: #ed4245;
+    --color-warning-500: #faa61a;
+
+    /* Legacy */
+    --wa-bg-deep: #17181a;
+    --wa-sidebar: #232428;
+    --wa-active: #35363c;
+    --wa-green: #3ba55d;
+    --wa-bubble-out: #5865f2;
+    --wa-bubble-in: #232428;
+    --wa-text-primary: #f2f3f5;
+    --wa-text-secondary: #b5bac1;
+  }
+
+  /* Darker Theme - Discord Pure Black (AMOLED) */
+  .darker {
+    /* Brand Colors - Discord Blurple */
+    --color-primary-500: #5865f2;
+    --color-primary-600: #4752c4;
+    --color-accent: var(--color-primary-500);
+
+    /* Pure Black */
+    --color-background: #000000;
+    --color-surface: #0a0a0a;
+    --color-surface-variant: #050505;
+    --color-surface-hover: #1a1a1a;
+    --color-surface-active: #252525;
+    --color-border: #0f0f0f;
+    --color-border-variant: #1a1a1a;
+
+    /* Text */
+    --color-text-primary: #f2f3f5;
+    --color-text-secondary: #b5bac1;
+    --color-text-tertiary: #80848e;
+    --color-text-inverse: #000000;
+
+    /* Bubbles */
+    --bubble-sent-bg: #5865f2;
+    --bubble-sent-text: #ffffff;
+    --bubble-received-bg: #0a0a0a;
+    --bubble-received-text: #f2f3f5;
+
+    /* Success/Error */
+    --color-success-500: #3ba55d;
+    --color-error-500: #ed4245;
+    --color-warning-500: #faa61a;
+
+    /* Legacy */
+    --wa-bg-deep: #000000;
+    --wa-sidebar: #0a0a0a;
+    --wa-active: #252525;
+    --wa-green: #3ba55d;
+    --wa-bubble-out: #5865f2;
+    --wa-bubble-in: #0a0a0a;
+    --wa-text-primary: #f2f3f5;
+    --wa-text-secondary: #b5bac1;
+    --wa-doodle-opacity: 0.1;
+  }
+
+  /* Base styles */
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family:
+      "gg sans", "Noto Sans", "Inter", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+    font-kerning: normal;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 0;
+    transition:
+      background-color 300ms ease-in-out,
+      color 300ms ease-in-out;
+  }
+
+  /* Smooth theme transitions */
+  * {
+    transition-property:
+      background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Message bubble components - Discord Style */
+  .message-bubble {
+    @apply rounded-lg px-3 py-2 max-w-[70%] break-words;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .message-bubble-sent {
+    @apply message-bubble bg-primary text-white ml-auto;
+    background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+  }
+
+  .message-bubble-received {
+    @apply message-bubble bg-surface text-text-primary mr-auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .message-bubble:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Chat list item */
+  .chat-list-item {
+    @apply flex items-center p-3 hover:bg-surface-hover active:bg-surface-active cursor-pointer transition-colors duration-normal;
+    min-height: 72px;
+  }
+
+  .chat-list-item.active {
+    @apply bg-surface-active border-l-4 border-primary;
+  }
+
+  /* Input components */
+  .input-modern {
+    @apply w-full px-3 py-2 bg-surface border border-border rounded-lg text-text-primary placeholder-text-tertiary;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply transition-all duration-normal;
+  }
+
+  /* Button components - Discord Enhanced */
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium;
+    @apply transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+    background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
+    filter: brightness(1.1);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(88, 101, 242, 0.3);
+  }
+
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface-hover active:bg-surface-active text-text-primary px-4 py-2 rounded-lg font-medium border border-border;
+    @apply transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-primary-500);
+  }
+
+  .btn-ghost {
+    @apply hover:bg-surface-hover active:bg-surface-active text-text-secondary hover:text-text-primary px-4 py-2 rounded-lg font-medium;
+    @apply transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  /* Icon button - Discord Style */
+  .btn-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-hover active:bg-surface-active;
+    @apply transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-icon:hover {
+    transform: scale(1.05);
+  }
+
+  /* Status indicators */
+  .status-online {
+    @apply w-2 h-2 bg-success rounded-full;
+  }
+
+  .status-offline {
+    @apply w-2 h-2 bg-text-tertiary rounded-full;
+  }
+
+  /* Unread indicator */
+  .unread-indicator {
+    @apply w-2 h-2 bg-primary rounded-full;
+  }
+
+  .unread-badge {
+    @apply bg-primary text-white text-xs font-medium px-2 py-1 rounded-full min-w-[1.25rem] h-5 flex items-center justify-center;
+  }
+
+  /* Loading states */
+  .skeleton {
+    @apply bg-surface-variant animate-pulse rounded;
+  }
+
+  /* Scrollbar styling - Discord Style */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism utilities */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Discord-style elevation */
+  .discord-elevation-low {
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+  }
+
+  .discord-elevation-medium {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .discord-elevation-high {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation utilities - Enhanced */
+  .animate-fade-in {
+    animation: fadeIn 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-slide-up {
+    animation: slideUp 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Responsive utilities */
+  .container-chat {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Layout utilities */
+  .layout-desktop {
+    display: grid;
+    grid-template-columns: 320px 1fr 280px;
+    height: 100vh;
+  }
+
+  .layout-laptop {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 100vh;
+  }
+
+  .layout-mobile {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+}
+
+/* Keyframe animations */
+.wa-doodle-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%238696a0' stroke-width='1.2' opacity='0.55'%3E%3Ccircle cx='24' cy='28' r='8'/%3E%3Cpath d='M70 22h18M79 13v18'/%3E%3Crect x='112' y='16' width='16' height='16' rx='3'/%3E%3Cpath d='M20 78l12 12-12 12'/%3E%3Ccircle cx='84' cy='88' r='6'/%3E%3Cpath d='M120 70c8 0 14 8 14 16s-6 16-14 16'/%3E%3Cpath d='M36 128h20M46 118v20'/%3E%3Ccircle cx='108' cy='132' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
