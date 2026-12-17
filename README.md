@@ -36,6 +36,12 @@ Set `JWT_SECRET` in your shell or repository-root `.env`, then run `docker compo
 
 Set a stable `MEDIA_ENCRYPTION_KEY` before storing attachments on a deployment. Local development derives the attachment key from `JWT_SECRET` when a separate media key is absent. Existing uploads require the same key that encrypted them, including older files encrypted with a process-generated key.
 
+### Free demo deployment
+
+The [Render Blueprint](render.yaml) defines a static client and API. To deploy it, first create a MongoDB Atlas M0 cluster in Singapore and a database user for Pulse. Then create a Blueprint in Render from this repository's `main` branch and provide the Atlas connection string for `MONGO_URI`. The Blueprint generates `JWT_SECRET` and `MEDIA_ENCRYPTION_KEY` and connects the client and API URLs automatically. In Atlas Network Access, allow the outbound IP ranges shown for the Render API service in its **Connect → Outbound** panel.
+
+This setup is for demos. Render's free API sleeps after 15 minutes without traffic, and its temporary filesystem loses uploaded media on restarts, sleep, or redeploy. Chat data stays in Atlas. Atlas M0 has a 512 MB storage cap; arrange a separate backup before storing data you need to keep.
+
 ## Implementation review
 
 | Area | Current behavior |
