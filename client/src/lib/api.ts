@@ -1,9 +1,11 @@
 import axios, { isAxiosError, type InternalAxiosRequestConfig } from "axios";
 
-export const apiBase = (import.meta.env.VITE_API_URL || "/api").replace(
-  /\/$/,
-  "",
-);
+const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+export const apiBase = configuredApiUrl
+  ? configuredApiUrl.endsWith("/api")
+    ? configuredApiUrl
+    : configuredApiUrl + "/api"
+  : "/api";
 export const socketOrigin = new URL(apiBase, window.location.origin).origin;
 type SessionRequest = InternalAxiosRequestConfig & {
   retried?: boolean;

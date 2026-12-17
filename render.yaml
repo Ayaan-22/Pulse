@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: pulse-ayaan22-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MEDIA_ENCRYPTION_KEY
+        generateValue: true
+      - key: CLIENT_URL
+        fromService:
+          type: web
+          name: pulse-ayaan22-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRUST_PROXY
+        value: "1"
+
+  - type: web
+    name: pulse-ayaan22-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: checksPass
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: pulse-ayaan22-api
+          envVarKey: RENDER_EXTERNAL_URL
