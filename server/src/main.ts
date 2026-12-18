@@ -4,7 +4,14 @@ import type { Connection } from 'mongoose';
 import { AppModule } from './app.module';
 import helmet from 'helmet';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { json, urlencoded, type Express } from 'express';
+import {
+  json,
+  urlencoded,
+  type Express,
+  type Request,
+  type Response,
+  type NextFunction,
+} from 'express';
 import { MongooseExceptionFilter } from './common/mongoose-exception.filter';
 import { RedisIoAdapter } from './common/adapters/redis-io.adapter';
 import { Logger } from '@nestjs/common';
@@ -43,12 +50,12 @@ export async function configureApp(app: INestApplication) {
 
   // Log health probes and failed requests with Render's edge request ID. A
   // gateway 502 that never reaches this middleware will remain absent here.
-  app.use((request: any, response: any, next: () => void) => {
+  app.use((request: Request, response: Response, next: NextFunction) => {
     const startedAt = Date.now();
     response.once('finish', () => {
       if (request.path === '/api/health' || response.statusCode >= 500) {
         logger.log(
-          `${request.method} ${request.path} ${response.statusCode} ${Date.now() - startedAt}ms cf-ray=${request.headers['cf-ray'] ?? 'none'}`,
+          `${request.method} ${request.path} ${response.statusCode} ${Date.now() - startedAt}ms cf-ray=${String(request.headers['cf-ray'] ?? 'none')}`,
         );
       }
     });
@@ -90,7 +97,10 @@ async function bootstrap() {
 
 if (require.main === module) {
   void bootstrap().catch((error: unknown) => {
-    logger.error('Pulse API failed during startup', error instanceof Error ? error.stack : String(error));
+    logger.error(
+      'Pulse API failed during startup',
+      error instanceof Error ? error.stack : String(error),
+    );
     process.exitCode = 1;
   });
 }
