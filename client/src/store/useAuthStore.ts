@@ -22,7 +22,6 @@ export interface User {
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
-  checkingAuth: boolean;
   login: (token: string, refreshToken: string, user: User) => void;
   logout: () => Promise<void>;
   clearSession: () => void;
@@ -32,18 +31,15 @@ interface AuthState {
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
-  checkingAuth: Boolean(
-    localStorage.getItem("token") || localStorage.getItem("refresh_token"),
-  ),
   login: (token, refreshToken, user) => {
     localStorage.setItem("token", token);
     localStorage.setItem("refresh_token", refreshToken);
-    set({ user, isAuthenticated: true, checkingAuth: false });
+    set({ user, isAuthenticated: true });
   },
   clearSession: () => {
     localStorage.removeItem("token");
     localStorage.removeItem("refresh_token");
-    set({ user: null, isAuthenticated: false, checkingAuth: false });
+    set({ user: null, isAuthenticated: false });
   },
   logout: async () => {
     const session = localStorage.getItem("refresh_token");
@@ -57,7 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (localStorage.getItem("refresh_token") === session) {
         localStorage.removeItem("token");
         localStorage.removeItem("refresh_token");
-        set({ user: null, isAuthenticated: false, checkingAuth: false });
+        set({ user: null, isAuthenticated: false });
         toast.success(revoked ? "Logged out successfully" : "Signed out on this device");
       }
     }
@@ -73,8 +69,6 @@ export const useAuthStore = create<AuthState>((set) => ({
       }
     } catch {
       // An unavailable API leaves the user on the sign-in screen with their session saved.
-    } finally {
-      set({ checkingAuth: false });
     }
   },
 }));
@@ -83,6 +77,5 @@ window.addEventListener("pulse:session-expired", () => {
   useAuthStore.setState({
     user: null,
     isAuthenticated: false,
-    checkingAuth: false,
   });
 });

@@ -6,10 +6,10 @@ import { Activity } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 import { useChatStore } from "./store/useChatStore";
 import { useAuthStore } from "./store/useAuthStore";
+import Login from "./pages/auth/Login";
 import "./pulse.css";
 import { useTheme } from "./hooks/useTheme";
 
-const Login = lazy(() => import("./pages/auth/Login"));
 const Signup = lazy(() => import("./pages/auth/Signup"));
 const OAuthCallback = lazy(() => import("./pages/auth/OAuthCallback"));
 const CallModal = lazy(() => import("./pages/chat/CallModal"));
@@ -32,12 +32,8 @@ function Loading() {
 }
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
-  const { isAuthenticated, checkingAuth } = useAuthStore();
-  if (checkingAuth) return <Loading />;
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-  return <>{children}</>;
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  return isAuthenticated ? <>{children}</> : <Login />;
 }
 
 function App() {
