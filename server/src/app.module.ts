@@ -33,6 +33,14 @@ import { ScheduleModule } from '@nestjs/schedule';
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
         uri: configService.getOrThrow<string>('MONGO_URI'),
+        // Bound connection establishment and server selection so an unavailable
+        // Atlas cluster cannot leave startup or requests waiting indefinitely.
+        connectTimeoutMS: 10_000,
+        serverSelectionTimeoutMS: 10_000,
+        socketTimeoutMS: 45_000,
+        heartbeatFrequencyMS: 10_000,
+        retryReads: true,
+        retryWrites: true,
       }),
       inject: [ConfigService],
     }),

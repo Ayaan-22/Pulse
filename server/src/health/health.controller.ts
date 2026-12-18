@@ -6,6 +6,12 @@ import { Connection, ConnectionStates } from 'mongoose';
 export class HealthController {
   constructor(@InjectConnection() private readonly database: Connection) {}
 
+  // Liveness is intentionally dependency-free. Render readiness checks below.
+  @Get('live')
+  live() {
+    return { status: 'ok', uptime: process.uptime() };
+  }
+
   @Get()
   check() {
     if (this.database.readyState !== ConnectionStates.connected)

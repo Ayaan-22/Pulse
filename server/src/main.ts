@@ -7,6 +7,9 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { json, urlencoded, type Express } from 'express';
 import { MongooseExceptionFilter } from './common/mongoose-exception.filter';
 import { RedisIoAdapter } from './common/adapters/redis-io.adapter';
+import { Logger } from '@nestjs/common';
+
+const logger = new Logger('Bootstrap');
 
 export async function configureApp(app: INestApplication) {
   if (process.env.TRUST_PROXY === '1')
@@ -38,6 +41,20 @@ export async function configureApp(app: INestApplication) {
 
   app.useGlobalFilters(new MongooseExceptionFilter());
 
+  // Log health probes and failed requests with Render's edge request ID. A
+  // gateway 502 that never reaches this middleware will remain absent here.
+  app.use((request: any, response: any, next: () => void) => {
+    const startedAt = Date.now();
+    response.once('finish', () => {
+      if (request.path === '/api/health' || response.statusCode >= 500) {
+        logger.log(
+          `${request.method} ${request.path} ${response.statusCode} ${Date.now() - startedAt}ms cf-ray=${request.headers['cf-ray'] ?? 'none'}`,
+        );
+      }
+    });
+    next();
+  });
+
   // Global validation pipe
   app.useGlobalPipes(
     new ValidationPipe({
@@ -65,10 +82,15 @@ async function bootstrap() {
   await Promise.all(
     Object.values(database.models).map((model) => model.init()),
   );
-  const port = process.env.PORT ?? 3000;
+  const port = Number(process.env.PORT) || 3000;
   await app.listen(port, '0.0.0.0');
 
-  console.log(`Pulse API listening on port ${port}`);
+  logger.log(`Pulse API listening on 0.0.0.0:${port}`);
 }
 
-if (require.main === module) void bootstrap();
+if (require.main === module) {
+  void bootstrap().catch((error: unknown) => {
+    logger.error('Pulse API failed during startup', error instanceof Error ? error.stack : String(error));
+    process.exitCode = 1;
+  });
+}
