@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuthStore } from "../../store/useAuthStore";
-import api, { apiBase, errorMessage } from "../../lib/api";
+import api, { apiBase, errorMessage, waitForAuthApi } from "../../lib/api";
 import { Button } from "../../components/ui/Button";
 import { Input, PasswordInput } from "../../components/ui/Input";
 import AuthLayout from "./AuthLayout";
@@ -20,6 +20,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [error, setError] = useState("");
+  const [connecting, setConnecting] = useState(false);
   const [providers, setProviders] = useState<string[]>([]);
   const {
     register,
@@ -29,8 +30,10 @@ export default function Login() {
 
   useEffect(() => {
     const controller = new AbortController();
-    void api
-      .get<string[]>("/auth/providers", { signal: controller.signal })
+    void waitForAuthApi()
+      .then(() =>
+        api.get<string[]>("/auth/providers", { signal: controller.signal }),
+      )
       .then(({ data }) => setProviders(data))
       .catch(() => {});
     return () => controller.abort();
@@ -39,11 +42,16 @@ export default function Login() {
   const submit = async (form: LoginForm) => {
     try {
       setError("");
+      setConnecting(true);
+      await waitForAuthApi();
+      setConnecting(false);
       const { data } = await api.post("/auth/login", form);
       login(data.access_token, data.refresh_token, data.user);
       navigate("/", { replace: true });
     } catch (error) {
       setError(errorMessage(error, "Could not sign in. Try again."));
+    } finally {
+      setConnecting(false);
     }
   };
 
@@ -108,8 +116,13 @@ export default function Login() {
           className="dui-btn dui-btn-primary pulse-primary"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Signing in…" : "Sign in"}
+          {isSubmitting
+            ? connecting
+              ? "Connecting to Pulse…"
+              : "Signing in…"
+            : "Sign in"}
         </button>
+        {connecting && <p role="status">The server may need a moment to wake up.</p>}
       </form>
       {providers.length > 0 && (
         <div className="pulse-auth-providers">

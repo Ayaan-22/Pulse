@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/useAuthStore";
-import api, { errorMessage } from "../../lib/api";
+import api, { errorMessage, waitForAuthApi } from "../../lib/api";
 import { Input, PasswordInput } from "../../components/ui/Input";
 import AuthLayout from "./AuthLayout";
 
@@ -25,15 +25,23 @@ export default function Signup() {
   const { login, isAuthenticated } = useAuthStore();
   const navigate = useNavigate();
   const [error, setError] = useState("");
+  const [connecting, setConnecting] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignupForm>({ resolver: zodResolver(schema) });
 
+  useEffect(() => {
+    void waitForAuthApi().catch(() => {});
+  }, []);
+
   const submit = async (form: SignupForm) => {
     try {
       setError("");
+      setConnecting(true);
+      await waitForAuthApi();
+      setConnecting(false);
       const { data } = await api.post("/auth/register", form);
       login(data.access_token, data.refresh_token, data.user);
       navigate("/", { replace: true });
@@ -41,6 +49,8 @@ export default function Signup() {
       setError(
         errorMessage(error, "Could not create your account. Try again."),
       );
+    } finally {
+      setConnecting(false);
     }
   };
 
@@ -126,8 +136,13 @@ export default function Signup() {
           className="dui-btn dui-btn-primary pulse-primary"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Creating account…" : "Create account"}
+          {isSubmitting
+            ? connecting
+              ? "Connecting to Pulse…"
+              : "Creating account…"
+            : "Create account"}
         </button>
+        {connecting && <p role="status">The server may need a moment to wake up.</p>}
       </form>
       <p className="pulse-auth-footer">
         Already have an account?{" "}

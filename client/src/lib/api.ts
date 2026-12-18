@@ -13,11 +13,49 @@ type SessionRequest = InternalAxiosRequestConfig & {
 };
 const api = axios.create({ baseURL: apiBase, timeout: 20000 });
 
+let authApiReady: Promise<void> | undefined;
+
+export function waitForAuthApi() {
+  if (authApiReady) return authApiReady;
+
+  // A sleeping API can take longer than a normal request timeout to start.
+  // Only retry health checks, since submitting credentials may create a session.
+  authApiReady = (async () => {
+    const deadline = Date.now() + 120_000;
+    while (Date.now() < deadline) {
+      try {
+        const { data } = await axios.get<{ status: string }>(
+          apiBase + "/health",
+          { timeout: Math.min(15_000, deadline - Date.now()) },
+        );
+        if (data?.status === "ok") return;
+      } catch (error) {
+        if (!isAxiosError(error)) throw error;
+      }
+      const remaining = deadline - Date.now();
+      if (remaining > 0)
+        await new Promise((resolve) =>
+          setTimeout(resolve, Math.min(3000, remaining)),
+        );
+    }
+    throw new Error(
+      "Pulse is taking longer than expected to start. Please try again in a moment.",
+    );
+  })().finally(() => {
+    authApiReady = undefined;
+  });
+  return authApiReady;
+}
+
 export function errorMessage(error: unknown, fallback: string) {
   if (!isAxiosError(error))
     return error instanceof Error ? error.message : fallback;
   const message = error.response?.data?.message;
   if (Array.isArray(message)) return message.join(", ");
+  if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT")
+    return "Pulse took too long to respond. Please try again.";
+  if (!error.response)
+    return "Could not reach Pulse. Check your connection and try again.";
   return typeof message === "string" ? message : fallback;
 }
 
