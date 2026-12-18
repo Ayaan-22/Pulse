@@ -1,5 +1,7 @@
 # ✅ Phase 2: Moderation & Safety - COMPLETE
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 ## 🎉 Implementation Status: 100% Complete
 
 All Phase 2 tasks have been successfully implemented!

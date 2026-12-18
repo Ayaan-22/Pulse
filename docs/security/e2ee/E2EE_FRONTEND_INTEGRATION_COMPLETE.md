@@ -1,5 +1,7 @@
 # ✅ E2EE Frontend Integration Complete
 
+> Historical implementation note. See the [current security guide](../README.md) for text encryption, key recovery, and attachment storage.
+
 ## 🎉 End-to-End Encryption is Now Fully Functional!
 
 ### ✅ Completed Features

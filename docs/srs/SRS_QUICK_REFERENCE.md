@@ -1,5 +1,7 @@
 # 📊 SRS COMPLIANCE QUICK REFERENCE
 
+> Requirements baseline. See the [current project overview](../../README.md) for features available in this checkout.
+
 ## Executive Summary
 
 **Overall Compliance:** ⚠️ **26% Complete** (25/95 requirements fully implemented)

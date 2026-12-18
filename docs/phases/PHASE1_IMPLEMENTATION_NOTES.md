@@ -1,5 +1,7 @@
 # Phase 1 Implementation Notes
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 ## ✅ Completed Features
 
 ### 1.4 Rate Limiting & Security Hardening

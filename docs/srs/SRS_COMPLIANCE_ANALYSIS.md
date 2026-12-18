@@ -1,6 +1,8 @@
 # 🛡️ SRS COMPLIANCE ANALYSIS & REQUIREMENT TRACEABILITY MATRIX
 ## Web-Based Chat Application
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 **Document Version:** 1.0  
 **Date:** January 24, 2026  
 **Status:** COMPREHENSIVE ANALYSIS COMPLETE

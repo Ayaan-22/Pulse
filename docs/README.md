@@ -1,61 +1,20 @@
-# 📚 Pulse Documentation Directory
+# Pulse documentation
 
-Welcome to the documentation repository for Pulse. All project specifications, security implementation guides, API references, and phase roadmaps have been organized into the following categories:
+Start with the [project README](../README.md) for the feature overview and quick start.
 
----
+| Guide | Use it to |
+| --- | --- |
+| [Setup and operations](OPERATIONS.md) | Run Pulse locally or in Docker, deploy the free Render demo, configure integrations, and run checks. |
+| [Architecture](ARCHITECTURE.md) | Understand data and event flow and find the source responsible for each feature. |
+| [REST and Socket.IO reference](api/API_DOCUMENTATION.md) | Integrate with the HTTP API or the live messaging and calling events. |
+| [Security and privacy](security/README.md) | Understand authentication, access controls, encryption coverage, and key recovery. |
+| [OAuth setup](security/oauth/OAUTH_SETUP_GUIDE.md) | Enable Google and GitHub sign-in and register the correct callback URLs. |
 
-## 📑 Table of Contents
+## Original project records
 
-- [API Documentation](#-api-documentation)
-- [SRS & Specifications](#-srs--specifications)
-- [Security & Encryption](#-security--encryption)
-  - [End-to-End Encryption (E2EE)](#end-to-end-encryption-e2ee)
-  - [OAuth Authentication](#oauth-authentication)
-- [Implementation Roadmaps & Phases](#-implementation-roadmaps--phases)
+These documents capture requirements, design proposals, and phase snapshots. Completion labels and endpoint examples in those snapshots refer to the implementation at the time of writing.
 
----
-
-## 🌐 API Documentation
-
-Located in [`api/`](./api/):
-- **[`API_DOCUMENTATION.md`](./api/API_DOCUMENTATION.md)**: Complete backend API documentation covering architecture, database models, REST endpoints, WebSocket events, and error handling.
-
----
-
-## 📋 SRS & Specifications
-
-Located in [`srs/`](./srs/):
-- **[`SRS.md`](./srs/SRS.md)**: Authoritative Software Requirements Specification (SRS) for the Web-Based Chat Application.
-- **[`SRS_QUICK_REFERENCE.md`](./srs/SRS_QUICK_REFERENCE.md)**: Concise quick-reference guide summarizing key requirements and modules.
-- **[`SRS_COMPLIANCE_ANALYSIS.md`](./srs/SRS_COMPLIANCE_ANALYSIS.md)**: Full compliance audit matrix comparing implementation details against SRS requirements.
-- **[`Audit_Prompt.txt`](./srs/Audit_Prompt.txt)**: Prompt used for AI-assisted SRS compliance audits and gap analysis.
-
----
-
-## 🔐 Security & Encryption
-
-Located in [`security/`](./security/):
-
-### End-to-End Encryption (E2EE)
-Located in [`security/e2ee/`](./security/e2ee/):
-- **[`E2EE_COMPLETE.md`](./security/e2ee/E2EE_COMPLETE.md)**: High-level overview of the completed E2EE implementation.
-- **[`E2EE_FRONTEND_INTEGRATION_COMPLETE.md`](./security/e2ee/E2EE_FRONTEND_INTEGRATION_COMPLETE.md)**: Detailed report on frontend integration of ECDH/AES-GCM encryption.
-- **[`E2EE_IMPLEMENTATION_NOTES.md`](./security/e2ee/E2EE_IMPLEMENTATION_NOTES.md)**: Technical notes, cryptographic primitives, and architecture decisions for E2EE.
-- **[`ENCRYPTED_MEDIA_STORAGE_COMPLETE.md`](./security/e2ee/ENCRYPTED_MEDIA_STORAGE_COMPLETE.md)**: Media upload encryption, client-side encryption/decryption, and secure storage notes.
-
-### OAuth Authentication
-Located in [`security/oauth/`](./security/oauth/):
-- **[`OAUTH_SETUP_GUIDE.md`](./security/oauth/OAUTH_SETUP_GUIDE.md)**: Step-by-step setup guide for Google and GitHub OAuth providers.
-- **[`OAUTH_QUICK_REFERENCE.md`](./security/oauth/OAUTH_QUICK_REFERENCE.md)**: Quick reference for OAuth endpoints, callbacks, and configuration.
-- **[`OAUTH_STATUS.md`](./security/oauth/OAUTH_STATUS.md)**: Current integration status and verification checklist for OAuth flows.
-
----
-
-## 🚀 Implementation Roadmaps & Phases
-
-Located in [`phases/`](./phases/):
-- **[`IMPLEMENTATION_ROADMAP.md`](./phases/IMPLEMENTATION_ROADMAP.md)**: Master project implementation roadmap outlining all milestones.
-- **[`PHASE1_COMPLETE_SUMMARY.md`](./phases/PHASE1_COMPLETE_SUMMARY.md)**: Summary of Phase 1 deliverables and verified milestones.
-- **[`PHASE1_IMPLEMENTATION_NOTES.md`](./phases/PHASE1_IMPLEMENTATION_NOTES.md)**: Detailed technical notes and changes during Phase 1.
-- **[`PHASE2_COMPLETE.md`](./phases/PHASE2_COMPLETE.md)**: Summary of Phase 2 deliverables and verified milestones.
-- **[`PHASE2_IMPLEMENTATION_NOTES.md`](./phases/PHASE2_IMPLEMENTATION_NOTES.md)**: Detailed technical notes and changes during Phase 2.
+- [Software Requirements Specification](srs/SRS.md), [requirements quick reference](srs/SRS_QUICK_REFERENCE.md), and [historical traceability analysis](srs/SRS_COMPLIANCE_ANALYSIS.md)
+- [Implementation roadmap](phases/IMPLEMENTATION_ROADMAP.md), [Phase 1 summary](phases/PHASE1_COMPLETE_SUMMARY.md), [Phase 1 notes](phases/PHASE1_IMPLEMENTATION_NOTES.md), [Phase 2 summary](phases/PHASE2_COMPLETE.md), and [Phase 2 notes](phases/PHASE2_IMPLEMENTATION_NOTES.md)
+- [Encryption milestones](security/e2ee/E2EE_COMPLETE.md), [frontend integration notes](security/e2ee/E2EE_FRONTEND_INTEGRATION_COMPLETE.md), [design notes](security/e2ee/E2EE_IMPLEMENTATION_NOTES.md), and [media storage milestone](security/e2ee/ENCRYPTED_MEDIA_STORAGE_COMPLETE.md)
+- [UI redesign proposal](../.kiro/specs/ui-redesign/design.md)

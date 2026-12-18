@@ -1,5 +1,7 @@
 # Web-Based Chat Application – Software Requirements Specification (SRS)
 
+> Requirements baseline. See the [current project overview](../../README.md) for features available in this checkout.
+
 ## 1. Introduction
 
 ### 1.1 Purpose

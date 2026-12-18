@@ -1,5 +1,7 @@
 # 🎉 Phase 1: Critical Security & Authentication - COMPLETE
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 ## ✅ Implementation Status: 100% Complete
 
 All Phase 1 tasks have been successfully implemented!

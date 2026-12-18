@@ -1,5 +1,7 @@
 # 🛡️ Phase 2: Moderation & Safety - Implementation Notes
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 ## ✅ Completed Features
 
 ### 2.1 User Reporting System ✅

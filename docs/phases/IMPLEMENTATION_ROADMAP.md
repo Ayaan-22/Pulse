@@ -1,6 +1,8 @@
 # 🗺️ IMPLEMENTATION ROADMAP
 ## Web-Based Chat Application - SRS Compliance
 
+> Historical project snapshot. See the [current documentation index](../README.md) for implementation and verification guides.
+
 Based on comprehensive SRS compliance analysis, this roadmap prioritizes missing requirements to achieve full compliance.
 
 ---

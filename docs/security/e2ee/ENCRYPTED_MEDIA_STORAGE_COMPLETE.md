@@ -1,5 +1,7 @@
 # 🔐 Encrypted Media Storage - COMPLETE
 
+> Historical implementation note. See the [current security guide](../README.md) for text encryption, key recovery, and attachment storage.
+
 ## ✅ Implementation Status: 100% Complete
 
 ### Backend ✅
