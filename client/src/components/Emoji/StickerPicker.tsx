@@ -40,11 +40,11 @@ export default function StickerPicker({
   return (
     <div
       className={cn(
-        "bg-white dark:bg-slate-800 amoled:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl p-3",
+        "bg-surface text-text-primary border border-border rounded-xl shadow-xl p-3",
         className,
       )}
     >
-      <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">
+      <p className="text-xs text-text-secondary mb-2">
         Stickers
       </p>
       <div className="grid grid-cols-4 gap-2 max-h-48 overflow-y-auto">
@@ -53,7 +53,7 @@ export default function StickerPicker({
             key={s}
             type="button"
             onClick={() => onSelect(s)}
-            className="text-3xl hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg p-2 transition-colors"
+            className="text-3xl hover:bg-surface-hover rounded-lg p-2 transition-colors"
           >
             {s}
           </button>

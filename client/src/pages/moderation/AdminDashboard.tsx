@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/Button";
 import { Select } from "../../components/ui/Select";
 import { motion } from "framer-motion";
 import { Ban, MessageSquare, Shield, TrendingUp, Clock } from "lucide-react";
+import toast from "react-hot-toast";
 
 interface Report {
   _id: string;
@@ -71,9 +72,10 @@ export default function AdminDashboard() {
       });
       fetchReports();
       fetchStats();
+      toast.success("Report status updated");
     } catch (error) {
       console.error("Failed to update report", error);
-      alert("Failed to update report status");
+      toast.error(errorMessage(error, "Failed to update report status"));
     }
   };
 
@@ -85,17 +87,17 @@ export default function AdminDashboard() {
         userId,
         reason,
       });
-      alert("User banned successfully");
+      toast.success("User banned successfully");
       fetchStats();
     } catch (error) {
-      alert(errorMessage(error, "Failed to ban user"));
+      toast.error(errorMessage(error, "Failed to ban user"));
     }
   };
 
   if (!user?.isAdmin && !user?.isModerator) {
     return (
       <div className="p-6 text-center">
-        <p className="text-gray-500">
+        <p className="text-text-secondary">
           Access denied. Moderator privileges required.
         </p>
       </div>
@@ -105,7 +107,7 @@ export default function AdminDashboard() {
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center gap-2 mb-6">
-        <Shield className="text-blue-600" size={24} />
+        <Shield className="text-primary" size={24} />
         <h1 className="text-2xl font-bold">Admin Dashboard</h1>
       </div>
 
@@ -115,11 +117,11 @@ export default function AdminDashboard() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-gray-200 dark:border-slate-700"
+            className="bg-surface text-text-primary rounded-xl p-4 border border-border"
           >
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="text-blue-500" size={20} />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <Clock className="text-info" size={20} />
+              <span className="text-sm text-text-secondary">
                 Pending Reports
               </span>
             </div>
@@ -130,11 +132,11 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-gray-200 dark:border-slate-700"
+            className="bg-surface text-text-primary rounded-xl p-4 border border-border"
           >
             <div className="flex items-center gap-2 mb-2">
-              <Ban className="text-red-500" size={20} />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <Ban className="text-error" size={20} />
+              <span className="text-sm text-text-secondary">
                 Active Bans
               </span>
             </div>
@@ -145,11 +147,11 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-gray-200 dark:border-slate-700"
+            className="bg-surface text-text-primary rounded-xl p-4 border border-border"
           >
             <div className="flex items-center gap-2 mb-2">
-              <MessageSquare className="text-yellow-500" size={20} />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <MessageSquare className="text-warning" size={20} />
+              <span className="text-sm text-text-secondary">
                 Active Mutes
               </span>
             </div>
@@ -160,11 +162,11 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white dark:bg-slate-800 rounded-xl p-4 border border-gray-200 dark:border-slate-700"
+            className="bg-surface text-text-primary rounded-xl p-4 border border-border"
           >
             <div className="flex items-center gap-2 mb-2">
-              <TrendingUp className="text-green-500" size={20} />
-              <span className="text-sm text-gray-600 dark:text-gray-400">
+              <TrendingUp className="text-success" size={20} />
+              <span className="text-sm text-text-secondary">
                 Reports (24h)
               </span>
             </div>
@@ -174,8 +176,8 @@ export default function AdminDashboard() {
       )}
 
       {/* Reports List */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
-        <div className="p-4 border-b border-gray-200 dark:border-slate-700 flex items-center justify-between">
+      <div className="bg-surface text-text-primary rounded-xl border border-border">
+        <div className="p-4 border-b border-border flex items-center justify-between">
           <h2 className="text-lg font-semibold">Reports</h2>
           <Select
             aria-label="Filter reports by status"
@@ -190,34 +192,34 @@ export default function AdminDashboard() {
         </div>
 
         {loading ? (
-          <div className="p-6 text-center text-gray-500">Loading...</div>
+          <div className="p-6 text-center text-text-secondary">Loading...</div>
         ) : reports.length === 0 ? (
-          <div className="p-6 text-center text-gray-500">No reports found</div>
+          <div className="p-6 text-center text-text-secondary">No reports found</div>
         ) : (
-          <div className="divide-y divide-gray-200 dark:divide-slate-700">
+          <div className="divide-y divide-border">
             {reports.map((report) => (
               <motion.div
                 key={report._id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-4 hover:bg-gray-50 dark:hover:bg-slate-700/50"
+                className="p-4 hover:bg-surface-hover"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div>
                     <p className="font-semibold">
                       Reported: {report.reportedUser.username}
                     </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-text-secondary">
                       By: {report.reportedBy.username} • Type: {report.type}
                     </p>
                   </div>
                   <span
                     className={`px-2 py-1 rounded text-xs ${
                       report.status === "pending"
-                        ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400"
+                        ? "bg-surface-active text-warning"
                         : report.status === "resolved"
-                          ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                          : "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"
+                          ? "bg-surface-active text-success"
+                          : "bg-surface-variant text-text-secondary"
                     }`}
                   >
                     {report.status}
@@ -239,7 +241,7 @@ export default function AdminDashboard() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-green-600 border-green-600"
+                        className="text-success border-success"
                         onClick={() =>
                           updateReportStatus(report._id, "resolved")
                         }
@@ -249,7 +251,7 @@ export default function AdminDashboard() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-red-600 border-red-600"
+                        className="text-error border-error"
                         onClick={() => {
                           const id =
                             typeof report.reportedUser === "string"

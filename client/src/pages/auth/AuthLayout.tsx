@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import { Activity, AudioLines, CheckCheck, MessagesSquare } from "lucide-react";
+import { useState } from "react";
+import { Activity, AudioLines, CheckCheck, MessagesSquare, Palette } from "lucide-react";
 import { Link } from "react-router-dom";
+import ThemePicker from "../../components/Theme/ThemePicker";
 
 function Brand({ mobile = false }: { mobile?: boolean }) {
   return (
@@ -17,6 +19,7 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
 }
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
+  const [appearance, setAppearance] = useState(false);
   return (
     <main className="pulse-auth">
       <div className="pulse-auth-art">
@@ -44,11 +47,19 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div aria-hidden="true" />
       </div>
       <section className="pulse-auth-content">
+        <button
+          type="button"
+          className="dui-btn dui-btn-ghost pulse-auth-appearance"
+          onClick={() => setAppearance(true)}
+        >
+          <Palette size={18} /> Appearance
+        </button>
         <div className="pulse-auth-form pulse-enter">
           <Brand mobile />
           {children}
         </div>
       </section>
+      {appearance && <ThemePicker onClose={() => setAppearance(false)} />}
     </main>
   );
 }

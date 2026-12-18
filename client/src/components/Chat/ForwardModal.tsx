@@ -39,11 +39,11 @@ export default function ForwardModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 flex flex-col max-h-[70vh]"
+        className="w-full max-w-md bg-surface text-text-primary rounded-xl shadow-xl border border-border flex flex-col max-h-[70vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 border-b border-gray-200 dark:border-slate-700 flex justify-between items-center">
-          <h3 className="font-semibold text-gray-900 dark:text-white">
+        <div className="p-4 border-b border-border flex justify-between items-center">
+          <h3 className="font-semibold text-text-primary">
             Forward to
           </h3>
           <Button
@@ -57,7 +57,7 @@ export default function ForwardModal({
         </div>
         <div className="flex-1 overflow-y-auto p-2">
           {list.length === 0 ? (
-            <p className="text-gray-500 dark:text-slate-400 text-sm py-4 text-center">
+            <p className="text-text-secondary text-sm py-4 text-center">
               No other conversations
             </p>
           ) : (
@@ -75,7 +75,7 @@ export default function ForwardModal({
                     type="button"
                     onClick={() => handleSelect(c._id)}
                     disabled={loading || locked}
-                    className="w-full px-4 py-3 rounded-lg text-left hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-3 disabled:opacity-50"
+                    className="w-full px-4 py-3 rounded-lg text-left hover:bg-surface-hover transition-colors flex items-center gap-3 disabled:opacity-50"
                   >
                     <div className="pulse-avatar">
                       {c.type === "group" ? (
@@ -84,7 +84,7 @@ export default function ForwardModal({
                         <MessageSquare size={18} />
                       )}
                     </div>
-                    <span className="font-medium text-gray-900 dark:text-white truncate">
+                    <span className="font-medium text-text-primary truncate">
                       {c.name || recipient?.username || "Conversation"}
                       {locked && (
                         <span className="block text-xs text-text-secondary">

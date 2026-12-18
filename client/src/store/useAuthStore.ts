@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import api, { refreshSession } from "../lib/api";
+import toast from "react-hot-toast";
 
 export interface User {
   _id: string;
@@ -46,8 +47,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
   logout: async () => {
     const session = localStorage.getItem("refresh_token");
+    let revoked = false;
     try {
       await api.post("/auth/logout");
+      revoked = true;
     } catch {
       // Remove local credentials even if the network is unavailable.
     } finally {
@@ -55,6 +58,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         localStorage.removeItem("token");
         localStorage.removeItem("refresh_token");
         set({ user: null, isAuthenticated: false, checkingAuth: false });
+        toast.success(revoked ? "Logged out successfully" : "Signed out on this device");
       }
     }
   },

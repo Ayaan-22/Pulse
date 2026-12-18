@@ -47,11 +47,11 @@ export default function StarredMessages({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-800 flex flex-col shadow-xl"
+        className="w-full max-w-md bg-surface text-text-primary border-l border-border flex flex-col shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 border-b border-slate-800 flex justify-between items-center">
-          <h3 className="font-semibold text-gray-900 dark:text-white">
+        <div className="p-4 border-b border-border flex justify-between items-center">
+          <h3 className="font-semibold text-text-primary">
             ⭐ Starred
           </h3>
           <Button
@@ -65,7 +65,7 @@ export default function StarredMessages({
         </div>
         <div className="flex-1 overflow-y-auto p-2">
           {starredMessages.length === 0 ? (
-            <p className="text-gray-500 dark:text-slate-400 text-sm py-8 text-center">
+            <p className="text-text-secondary text-sm py-8 text-center">
               No starred messages
             </p>
           ) : (
@@ -91,16 +91,16 @@ export default function StarredMessages({
                       onSelect(conversation, msg._id);
                       onClose();
                     }}
-                    className="w-full px-4 py-3 rounded-lg text-left hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                    className="w-full px-4 py-3 rounded-lg text-left hover:bg-surface-hover transition-colors"
                   >
-                    <p className="text-xs text-amber-600 dark:text-amber-500 font-medium truncate">
+                    <p className="text-xs text-warning font-medium truncate">
                       {conversation?.name || other?.username || "Conversation"}
                     </p>
-                    <p className="text-sm text-gray-700 dark:text-slate-300 truncate mt-0.5">
+                    <p className="text-sm text-text-primary truncate mt-0.5">
                       {sender ? sender + ": " : ""}
                       {snippet(msg)}
                     </p>
-                    <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-1">
+                    <p className="text-[10px] text-text-secondary mt-1">
                       {new Date(msg.createdAt).toLocaleString()}
                     </p>
                   </button>

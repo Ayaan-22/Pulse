@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/useAuthStore";
 import api, { errorMessage } from "../../lib/api";
+import toast from "react-hot-toast";
 
 type OAuthResult = {
   access_token: string;
@@ -16,10 +17,12 @@ export default function OAuthCallback() {
   useEffect(() => {
     const code = new URLSearchParams(window.location.hash.slice(1)).get("code");
     const error = new URLSearchParams(window.location.search).get("error");
-    const failed = (message: string) =>
+    const failed = (message: string) => {
+      toast.error(message, { id: "oauth-error" });
       navigate("/login?error=" + encodeURIComponent(message), {
         replace: true,
       });
+    };
     if (!code) {
       failed(error || "Sign-in request expired. Try again.");
       return;
@@ -37,6 +40,7 @@ export default function OAuthCallback() {
       .then((result) => {
         if (!active) return;
         login(result.access_token, result.refresh_token, result.user);
+        toast.success("Logged in successfully");
         navigate("/", { replace: true });
       })
       .catch((error: unknown) => {

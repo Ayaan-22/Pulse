@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef, Fragment } from "react";
+import toast from "react-hot-toast";
 import { referenceId, useChatStore } from "../../store/useChatStore";
 import { Button } from "../../components/ui/Button";
 import { Select } from "../../components/ui/Select";
@@ -367,10 +368,12 @@ export default function ChatLayout() {
   }, [totalUnread]);
 
   useEffect(() => {
-    if (!incomingNotice) return;
-    const timer = window.setTimeout(dismissIncomingNotice, 6000);
-    return () => clearTimeout(timer);
-  }, [incomingNotice, dismissIncomingNotice]);
+    if (notice) toast.error(notice, { id: "chat-action-error" });
+  }, [notice]);
+
+  useEffect(() => {
+    if (socketError) toast.error(socketError, { id: "chat-connection-error" });
+  }, [socketError]);
 
   useEffect(() => {
     if (stickToBottom.current && scrollRef.current) {
@@ -416,6 +419,58 @@ export default function ChatLayout() {
       );
     }
   };
+
+  const openIncomingRef = useRef<(conversationId: string) => void>(() => {});
+  useEffect(() => {
+    openIncomingRef.current = (conversationId) => {
+      const conversation = useChatStore.getState().conversations.find(
+        (item) => item._id === conversationId,
+      );
+      if (conversation) selectConversation(conversation);
+      else setUrlParams({ conv: conversationId });
+      dismissIncomingNotice();
+    };
+  });
+
+  useEffect(() => {
+    if (!incomingNotice) return;
+    const id = toast.custom(
+      (notification) => (
+        <aside
+          className="pulse-incoming-notice"
+          aria-label="New message notification"
+          data-visible={notification.visible}
+        >
+          <Bell size={18} aria-hidden="true" />
+          <div role="status">
+            <strong>{incomingNotice.title}</strong>
+            <span>New message</span>
+          </div>
+          <Button
+            size="sm"
+            type="button"
+            onClick={() => openIncomingRef.current(incomingNotice.conversationId)}
+          >
+            Open chat
+          </Button>
+          <button
+            type="button"
+            className="pulse-icon"
+            aria-label="Dismiss notification"
+            onClick={dismissIncomingNotice}
+          >
+            <X size={17} />
+          </button>
+        </aside>
+      ),
+      { id: "incoming-message", duration: 6000 },
+    );
+    const timer = window.setTimeout(dismissIncomingNotice, 6000);
+    return () => {
+      clearTimeout(timer);
+      toast.dismiss(id);
+    };
+  }, [incomingNotice, dismissIncomingNotice]);
 
   const backToInbox = () => {
     voice.discard();
@@ -1428,7 +1483,7 @@ export default function ChatLayout() {
                                 )}
                               {/* Reply Context */}
                               {msg.replyTo && (
-                                <div className="mb-2 pb-2 border-b border-white/20 dark:border-slate-600">
+                                <div className="mb-2 pb-2 border-b border-border-variant">
                                   <p className="text-xs opacity-70">
                                     Replying to{" "}
                                     {(typeof msg.replyTo.senderId ===
@@ -1502,7 +1557,7 @@ export default function ChatLayout() {
                                         onClick={() =>
                                           reactToMessage(msg._id, emoji)
                                         }
-                                        className="text-xs bg-white/20 dark:bg-slate-700/50 px-2 py-1 rounded-full hover:bg-white/30 transition-colors"
+                                        className="text-xs bg-surface-variant px-2 py-1 rounded-full hover:bg-surface-hover transition-colors"
                                       >
                                         {emoji} {count}
                                       </button>
@@ -1958,41 +2013,6 @@ export default function ChatLayout() {
             />
           </div>
         </Dialog>
-      )}
-
-      {incomingNotice && (
-        <aside
-          className="pulse-incoming-notice pulse-enter"
-          aria-label="New message notification"
-        >
-          <Bell size={18} aria-hidden="true" />
-          <div role="status">
-            <strong>{incomingNotice.title}</strong>
-            <span>New message</span>
-          </div>
-          <Button
-            size="sm"
-            type="button"
-            onClick={() => {
-              const conversation = conversations.find(
-                (item) => item._id === incomingNotice.conversationId,
-              );
-              if (conversation) selectConversation(conversation);
-              else setUrlParams({ conv: incomingNotice.conversationId });
-              dismissIncomingNotice();
-            }}
-          >
-            Open chat
-          </Button>
-          <button
-            type="button"
-            className="pulse-icon"
-            aria-label="Dismiss notification"
-            onClick={dismissIncomingNotice}
-          >
-            <X size={17} />
-          </button>
-        </aside>
       )}
 
       {showThemePicker && (

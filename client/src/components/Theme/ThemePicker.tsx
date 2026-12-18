@@ -4,8 +4,9 @@ import {
   CloudMoon,
   Circle,
   Check,
-  Palette,
   Search,
+  Send,
+  CheckCheck,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -62,7 +63,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
   }>();
   useEffect(() => {
     const sample = accentSample.current;
-    if (!sample || !daisyTheme) return;
+    if (!sample) return;
     const frame = requestAnimationFrame(() => {
       // A native color input needs an sRGB hex value, while daisyUI uses OKLCH.
       const canvas = document.createElement("canvas");
@@ -76,21 +77,24 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
         Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3), (value) =>
           value.toString(16).padStart(2, "0"),
         ).join("");
-      setSampledColor({ theme: daisyTheme, hex });
+      setSampledColor({ theme, hex });
     });
     return () => cancelAnimationFrame(frame);
-  }, [daisyTheme]);
+  }, [theme]);
   const pulseColor = theme === "light" ? "#087a59" : "#84e7ba";
   const themeColor =
-    sampledColor?.theme === daisyTheme
+    sampledColor?.theme === theme
       ? (sampledColor?.hex ?? pulseColor)
       : pulseColor;
 
   return (
-    <Dialog title="Appearance" onClose={onClose}>
+    <Dialog title="Appearance" onClose={onClose} wide>
       <div className="pulse-dialog-body pulse-appearance">
         <fieldset>
           <legend>Theme</legend>
+          <p className="pulse-theme-description">
+            Choose a theme for your chat interface. Changes apply immediately.
+          </p>
           <div
             className="pulse-settings-options pulse-theme-sources"
             role="group"
@@ -141,12 +145,11 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
                         <i />
                         <i />
                         <i />
+                        <i />
                       </span>
                       <span>
-                        {daisyTheme === name ? (
+                        {daisyTheme === name && (
                           <Check size={14} aria-hidden="true" />
-                        ) : (
-                          <Palette size={14} aria-hidden="true" />
                         )}
                         {themeLabel(name)}
                       </span>
@@ -160,23 +163,31 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
               )}
             </div>
           ) : (
-            <div className="pulse-theme-grid">
+            <div className="pulse-theme-grid pulse-native-grid">
               {modes.map(([mode, label, Icon]) => (
                 <button
                   key={mode}
                   type="button"
-                  data-pulse-preview={mode}
                   aria-pressed={theme === mode}
                   onClick={() => setTheme(mode)}
                   className="pulse-theme-option"
                 >
-                  <span aria-hidden="true" className="pulse-theme-preview">
+                  <span
+                    aria-hidden="true"
+                    className="pulse-theme-preview pulse-native-preview"
+                    data-pulse-preview={mode}
+                  >
+                    <i />
                     <i />
                     <i />
                     <i />
                   </span>
                   <span>
-                    <Icon size={15} aria-hidden="true" />
+                    {theme === mode ? (
+                      <Check size={15} aria-hidden="true" />
+                    ) : (
+                      <Icon size={15} aria-hidden="true" />
+                    )}
                     {label}
                   </span>
                 </button>
@@ -184,15 +195,44 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
             </div>
           )}
         </fieldset>
+        <section aria-labelledby="appearance-preview-title">
+          <h3 id="appearance-preview-title" className="pulse-color-label">
+            Chat preview
+          </h3>
+          <div className="pulse-appearance-preview">
+            <div className="pulse-preview-header">
+              <span className="pulse-avatar" aria-hidden="true">A</span>
+              <div>
+                <strong>Alex</strong>
+                <span>Online</span>
+              </div>
+            </div>
+            <div className="pulse-preview-messages">
+              <div className="pulse-bubble pulse-bubble-other">
+                Hey! How's it going?
+                <small>12:00 PM</small>
+              </div>
+              <div className={`pulse-bubble pulse-bubble-own${useGradient ? " pulse-bubble-gradient" : ""}`}>
+                I'm doing great! How about you?
+                <small>12:01 PM <CheckCheck size={13} /></small>
+              </div>
+            </div>
+            <div className="pulse-preview-composer">
+              <span>This is a preview</span>
+              <span className="dui-btn dui-btn-primary pulse-primary pulse-square" aria-hidden="true">
+                <Send size={17} />
+              </span>
+            </div>
+          </div>
+        </section>
         <div className="grid gap-2">
-          {daisyTheme && (
-            <span
-              ref={accentSample}
-              data-theme={daisyTheme}
-              className="pulse-daisy-accent-sample"
-              hidden
-            />
-          )}
+          <span
+            ref={accentSample}
+            data-theme={daisyTheme}
+            data-pulse-preview={daisyTheme ? undefined : theme}
+            className="pulse-theme-accent-sample"
+            hidden
+          />
           <ColorPicker
             label="Accent color"
             value={usesThemeColor ? themeColor : accentColor}

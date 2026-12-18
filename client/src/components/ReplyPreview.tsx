@@ -24,7 +24,7 @@ export default function ReplyPreview({
         </p>
       </div>
       <button
-        className="h-8 w-8 flex-shrink-0 rounded hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center"
+        className="h-8 w-8 flex-shrink-0 rounded hover:bg-surface-hover flex items-center justify-center"
         type="button"
         aria-label="Cancel reply"
         onClick={onCancel}

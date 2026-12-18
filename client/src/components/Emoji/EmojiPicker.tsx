@@ -128,11 +128,11 @@ export default function EmojiPicker({
   return (
     <div
       className={cn(
-        "bg-white dark:bg-slate-800 amoled:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden",
+        "bg-surface text-text-primary border border-border rounded-xl shadow-xl overflow-hidden",
         className,
       )}
     >
-      <div className="flex border-b border-slate-200 dark:border-slate-700">
+      <div className="flex border-b border-border">
         {tabs.map((t, i) => (
           <button
             key={t.name}
@@ -142,7 +142,7 @@ export default function EmojiPicker({
               "px-3 py-2 text-sm font-medium transition-colors",
               tab === i
                 ? "text-accent border-b-2 border-accent"
-                : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300",
+                : "text-text-secondary hover:text-text-primary",
             )}
           >
             {t.name}
@@ -156,14 +156,14 @@ export default function EmojiPicker({
               key={emoji}
               type="button"
               onClick={() => handlePick(emoji)}
-              className="text-2xl hover:bg-slate-100 dark:hover:bg-slate-700 rounded p-1"
+              className="text-2xl hover:bg-surface-hover rounded p-1"
             >
               {emoji}
             </button>
           ))}
         </div>
         {tabs[tab].emojis.length === 0 && (
-          <p className="text-sm text-slate-400 text-center py-8">
+          <p className="text-sm text-text-tertiary text-center py-8">
             {tab === 0 ? "Use emojis and they’ll appear here" : "No emojis"}
           </p>
         )}

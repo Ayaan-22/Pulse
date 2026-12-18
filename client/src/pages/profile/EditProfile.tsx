@@ -3,6 +3,7 @@ import Dialog from "../../components/ui/Dialog";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import api, { errorMessage } from "../../lib/api";
+import toast from "react-hot-toast";
 
 interface EditProfileProps {
   initialBio: string;
@@ -29,6 +30,7 @@ export default function EditProfile({
       await api.patch("/users/me", { bio: bio.trim(), status: status.trim() });
       onSaved();
       onClose();
+      toast.success("Profile updated successfully");
     } catch (error) {
       setError(errorMessage(error, "Could not update profile"));
     } finally {
@@ -46,7 +48,7 @@ export default function EditProfile({
         className="min-h-0 flex flex-col"
       >
         <div className="pulse-dialog-body space-y-4">
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-error">{error}</p>}
           <div>
             <label
               htmlFor="profile-bio"
@@ -59,7 +61,7 @@ export default function EditProfile({
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="A short bio..."
-              className="w-full h-24 rounded-md border border-border bg-background px-3 py-2 text-sm text-text-primary placeholder-text-tertiary focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+              className="w-full h-24 rounded-md border border-border bg-background px-3 py-2 text-sm text-text-primary placeholder-text-tertiary focus:ring-2 focus:ring-primary outline-none resize-none"
               maxLength={500}
             />
           </div>

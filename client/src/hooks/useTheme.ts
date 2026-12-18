@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { DEFAULT_ACCENT_SETTING, useThemeStore } from "../store/useThemeStore";
 import { themeAttributes } from "../store/themes";
 
@@ -19,7 +19,7 @@ export function useTheme() {
   } = useThemeStore();
 
   // Apply theme to document
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
 
     root.classList.remove("light", "dark", "midnight", "darker", "amoled");

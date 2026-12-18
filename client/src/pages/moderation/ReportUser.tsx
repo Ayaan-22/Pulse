@@ -80,18 +80,18 @@ export default function ReportUser({
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full"
+          className="bg-surface text-text-primary rounded-2xl p-6 max-w-md w-full"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="text-center">
-            <div className="w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-surface-active rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertTriangle
-                className="text-green-600 dark:text-green-400"
+                className="text-success"
                 size={32}
               />
             </div>
             <h3 className="text-xl font-bold mb-2">Report Submitted</h3>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-text-secondary">
               Thank you for your report. We'll review it shortly.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function ReportUser({
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full"
+        className="bg-surface text-text-primary rounded-2xl p-6 max-w-md w-full"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -125,12 +125,12 @@ export default function ReportUser({
           </Button>
         </div>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+        <p className="text-sm text-text-secondary mb-6">
           Reporting: <span className="font-semibold">{username}</span>
         </p>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-lg mb-4 text-sm">
+          <div className="bg-surface-variant border border-error text-error p-3 rounded-lg mb-4 text-sm">
             {error}
           </div>
         )}
@@ -154,7 +154,7 @@ export default function ReportUser({
               <option value="other">Other</option>
             </Select>
             {errors.type && (
-              <p className="text-red-500 text-xs mt-1">{errors.type.message}</p>
+              <p className="text-error text-xs mt-1">{errors.type.message}</p>
             )}
           </div>
 
@@ -163,11 +163,11 @@ export default function ReportUser({
             <textarea
               {...register("reason")}
               rows={4}
-              className="w-full bg-gray-100 dark:bg-slate-800 border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+              className="w-full bg-surface-variant text-text-primary border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-primary outline-none resize-none"
               placeholder="Please provide details about why you're reporting this user..."
             />
             {errors.reason && (
-              <p className="text-red-500 text-xs mt-1">
+              <p className="text-error text-xs mt-1">
                 {errors.reason.message}
               </p>
             )}
@@ -184,7 +184,8 @@ export default function ReportUser({
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-red-600 hover:bg-red-700"
+              variant="destructive"
+              className="flex-1"
               disabled={isSubmitting}
             >
               {isSubmitting ? "Submitting..." : "Submit Report"}

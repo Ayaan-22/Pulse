@@ -53,7 +53,7 @@ export default function MessageContextMenu({
         type="button"
         aria-label="Message actions"
         aria-expanded={isOpen}
-        className="h-7 w-7 opacity-70 hover:opacity-100 transition-opacity rounded hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center justify-center flex-shrink-0"
+        className="h-7 w-7 opacity-70 hover:opacity-100 transition-opacity rounded hover:bg-surface-hover flex items-center justify-center flex-shrink-0"
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(!isOpen);
@@ -74,7 +74,7 @@ export default function MessageContextMenu({
                 onReact();
                 setIsOpen(false);
               }}
-              className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+              className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
             >
               <Smile size={16} />
               React
@@ -85,7 +85,7 @@ export default function MessageContextMenu({
                 onReply();
                 setIsOpen(false);
               }}
-              className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+              className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
             >
               <Reply size={16} />
               Reply
@@ -97,7 +97,7 @@ export default function MessageContextMenu({
                   onEdit();
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
               >
                 <Edit size={16} />
                 Edit
@@ -110,7 +110,7 @@ export default function MessageContextMenu({
                   onDelete();
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2 text-red-600 dark:text-red-400"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2 text-error"
               >
                 <Trash2 size={16} />
                 Delete
@@ -123,7 +123,7 @@ export default function MessageContextMenu({
                   onForward();
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
               >
                 <Forward size={16} />
                 Forward
@@ -138,7 +138,7 @@ export default function MessageContextMenu({
                     onPin(undefined);
                     setIsOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+                  className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
                 >
                   <PinOff size={16} />
                   Unpin
@@ -149,7 +149,7 @@ export default function MessageContextMenu({
                     onPin?.(messageId);
                     setIsOpen(false);
                   }}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+                  className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
                 >
                   <Pin size={16} />
                   Pin
@@ -162,7 +162,7 @@ export default function MessageContextMenu({
                   onStar();
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2"
               >
                 <Star
                   size={16}
@@ -178,7 +178,7 @@ export default function MessageContextMenu({
                   onReport();
                   setIsOpen(false);
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-slate-700 flex items-center gap-2 text-red-600 dark:text-red-400"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover flex items-center gap-2 text-error"
               >
                 <Flag size={16} />
                 Report

@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/Button";
 import KeyRecovery from "./KeyRecovery";
 import { Input } from "../../components/ui/Input";
 import Switch from "../../components/ui/Switch";
+import toast from "react-hot-toast";
 
 interface Session {
   _id: string;
@@ -71,8 +72,11 @@ export default function AccountSettings({ user }: { user: User }) {
       const { data } = await api.patch<User>("/users/me/privacy", values);
       if (useAuthStore.getState().user?._id === data._id)
         useAuthStore.setState({ user: data });
+      toast.success("Privacy settings updated");
     } catch (reason) {
-      setError(errorMessage(reason, "Could not update privacy settings"));
+      const message = errorMessage(reason, "Could not update privacy settings");
+      setError(message);
+      toast.error(message);
     } finally {
       setPending("");
     }
@@ -85,12 +89,16 @@ export default function AccountSettings({ user }: { user: User }) {
       if (id) {
         await api.delete("/auth/sessions/" + id);
         setSessions((items) => items?.filter((session) => session._id !== id));
+        toast.success("Session revoked");
       } else {
         await api.post("/auth/logout-all");
         useAuthStore.getState().clearSession();
+        toast.success("Signed out everywhere");
       }
     } catch (reason) {
-      setError(errorMessage(reason, "Could not sign out the session"));
+      const message = errorMessage(reason, "Could not sign out the session");
+      setError(message);
+      toast.error(message);
     } finally {
       setPending("");
       setConfirmAll(false);

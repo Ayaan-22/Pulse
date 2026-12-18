@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { Activity } from "lucide-react";
+import { Toaster } from "react-hot-toast";
 import { useChatStore } from "./store/useChatStore";
 import { useAuthStore } from "./store/useAuthStore";
 import "./pulse.css";
@@ -60,6 +61,29 @@ function App() {
       transition={animations ? undefined : { duration: 0 }}
     >
       <BrowserRouter>
+        <Toaster
+          position="top-center"
+          containerStyle={{ top: 16, left: 12, right: 12 }}
+          toastOptions={{
+            className: "pulse-toast",
+            duration: 4000,
+            style: {
+              background: "var(--color-surface)",
+              color: "var(--color-text-primary)",
+              border: "1px solid var(--color-border-variant)",
+              boxShadow: "var(--pulse-raise)",
+              borderRadius: 12,
+              maxWidth: "min(440px, calc(100vw - 24px))",
+            },
+            success: {
+              iconTheme: { primary: "var(--color-success-500)", secondary: "var(--color-surface)" },
+            },
+            error: {
+              iconTheme: { primary: "var(--color-error-500)", secondary: "var(--color-surface)" },
+              duration: 5500,
+            },
+          }}
+        />
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/login" element={<Login />} />

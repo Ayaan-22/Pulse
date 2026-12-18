@@ -28,7 +28,7 @@ export default function FilePreview({
     type === "image" ? Image : type === "video" ? Video : type === "audio" ? Music : FileText;
 
   return (
-    <div className="flex items-center gap-3 p-3 bg-slate-800/70 rounded-lg border border-slate-700">
+    <div className="flex items-center gap-3 p-3 bg-surface-variant text-text-primary rounded-lg border border-border">
       {type === "image" && previewUrl ? (
         <img
           src={previewUrl}
@@ -37,13 +37,13 @@ export default function FilePreview({
           onLoad={() => URL.revokeObjectURL(previewUrl)}
         />
       ) : (
-        <div className="w-14 h-14 rounded bg-slate-700 flex items-center justify-center shrink-0">
-          <Icon size={24} className="text-slate-400" />
+        <div className="w-14 h-14 rounded bg-surface-hover flex items-center justify-center shrink-0">
+          <Icon size={24} className="text-text-secondary" />
         </div>
       )}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-white truncate">{file.name}</p>
-        <p className="text-xs text-slate-400">{formatSize(file.size)}</p>
+        <p className="text-xs text-text-secondary">{formatSize(file.size)}</p>
       </div>
       <div className="flex gap-1 shrink-0">
         <Button size="sm" onClick={onUpload} disabled={uploading}>

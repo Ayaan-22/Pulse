@@ -258,12 +258,15 @@
   }
 
   .message-bubble-sent {
-    @apply message-bubble bg-primary text-white ml-auto;
-    background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+    @apply message-bubble ml-auto;
+    background: var(--bubble-sent-bg);
+    color: var(--bubble-sent-text);
   }
 
   .message-bubble-received {
-    @apply message-bubble bg-surface text-text-primary mr-auto;
+    @apply message-bubble mr-auto;
+    background: var(--bubble-received-bg);
+    color: var(--bubble-received-text);
     border: 1px solid var(--color-border);
   }
 
@@ -291,20 +294,20 @@
 
   /* Button components - Discord Enhanced */
   .btn-primary {
-    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium;
+    @apply bg-primary text-text-inverse px-4 py-2 rounded-lg font-medium;
     @apply transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
-    background: linear-gradient(135deg, #5865f2 0%, #4752c4 100%);
+    background: var(--color-primary-500);
   }
 
   .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary-500) 34%, transparent);
     filter: brightness(1.1);
   }
 
   .btn-primary:active {
     transform: translateY(0);
-    box-shadow: 0 2px 6px rgba(88, 101, 242, 0.3);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-primary-500) 25%, transparent);
   }
 
   .btn-secondary {
@@ -346,7 +349,7 @@
   }
 
   .unread-badge {
-    @apply bg-primary text-white text-xs font-medium px-2 py-1 rounded-full min-w-[1.25rem] h-5 flex items-center justify-center;
+    @apply bg-primary text-text-inverse text-xs font-medium px-2 py-1 rounded-full min-w-[1.25rem] h-5 flex items-center justify-center;
   }
 
   /* Loading states */
@@ -357,7 +360,7 @@
   /* Scrollbar styling - Discord Style */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+    scrollbar-color: var(--color-border-variant) transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -369,14 +372,14 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-border-variant);
     border-radius: 4px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--color-text-tertiary);
   }
 }
 

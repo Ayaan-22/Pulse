@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
 import api, { errorMessage } from "../../lib/api";
 import MediaImage from "../../components/Media/MediaImage";
+import toast from "react-hot-toast";
 
 interface ProfilePictureUploadProps {
   currentAvatarUrl?: string;
@@ -33,8 +34,11 @@ export default function ProfilePictureUpload({
       });
       await api.patch("/users/me", { avatarUrl: data.url });
       onUploaded();
+      toast.success("Profile photo updated");
     } catch (err) {
-      setError(errorMessage(err, "Could not upload profile photo"));
+      const message = errorMessage(err, "Could not upload profile photo");
+      setError(message);
+      toast.error(message);
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";

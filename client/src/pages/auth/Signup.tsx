@@ -7,6 +7,7 @@ import { useAuthStore } from "../../store/useAuthStore";
 import api, { errorMessage, waitForAuthApi } from "../../lib/api";
 import { Input, PasswordInput } from "../../components/ui/Input";
 import AuthLayout from "./AuthLayout";
+import toast from "react-hot-toast";
 
 const schema = z.object({
   username: z.string().trim().min(3, "Enter at least 3 characters").max(40),
@@ -44,11 +45,12 @@ export default function Signup() {
       setConnecting(false);
       const { data } = await api.post("/auth/register", form);
       login(data.access_token, data.refresh_token, data.user);
+      toast.success("Account created successfully");
       navigate("/", { replace: true });
     } catch (error) {
-      setError(
-        errorMessage(error, "Could not create your account. Try again."),
-      );
+      const message = errorMessage(error, "Could not create your account. Try again.");
+      setError(message);
+      toast.error(message);
     } finally {
       setConnecting(false);
     }

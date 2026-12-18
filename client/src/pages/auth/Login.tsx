@@ -8,6 +8,7 @@ import api, { apiBase, errorMessage, waitForAuthApi } from "../../lib/api";
 import { Button } from "../../components/ui/Button";
 import { Input, PasswordInput } from "../../components/ui/Input";
 import AuthLayout from "./AuthLayout";
+import toast from "react-hot-toast";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email address"),
@@ -47,9 +48,12 @@ export default function Login() {
       setConnecting(false);
       const { data } = await api.post("/auth/login", form);
       login(data.access_token, data.refresh_token, data.user);
+      toast.success("Logged in successfully");
       navigate("/", { replace: true });
     } catch (error) {
-      setError(errorMessage(error, "Could not sign in. Try again."));
+      const message = errorMessage(error, "Could not sign in. Try again.");
+      setError(message);
+      toast.error(message);
     } finally {
       setConnecting(false);
     }
