@@ -65,7 +65,10 @@ async function bootstrap() {
   await Promise.all(
     Object.values(database.models).map((model) => model.init()),
   );
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ?? 3000;
+  await app.listen(port, '0.0.0.0');
+
+  console.log(`Pulse API listening on port ${port}`);
 }
 
 if (require.main === module) void bootstrap();
