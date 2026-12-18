@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useAuthStore } from "../../store/useAuthStore";
-import api, { apiBase, errorMessage, waitForAuthApi } from "../../lib/api";
+import api, { apiBase, waitForAuthApi } from "../../lib/api";
 import { Button } from "../../components/ui/Button";
 import { Input, PasswordInput } from "../../components/ui/Input";
 import AuthLayout from "./AuthLayout";
+import AuthSubmitButton from "./AuthSubmitButton";
+import { useAuthSubmission } from "./useAuthSubmission";
 import toast from "react-hot-toast";
 
 const schema = z.object({
@@ -17,17 +19,24 @@ const schema = z.object({
 type LoginForm = z.infer<typeof schema>;
 
 export default function Login() {
-  const { login, isAuthenticated } = useAuthStore();
-  const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const [error, setError] = useState("");
-  const [connecting, setConnecting] = useState(false);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const [params, setParams] = useSearchParams();
+  const submit = useAuthSubmission("login");
   const [providers, setProviders] = useState<string[]>([]);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({ resolver: zodResolver(schema) });
+
+  useEffect(() => {
+    const message = params.get("error");
+    if (!message) return;
+    toast.error(message, { id: "oauth-error" });
+    const next = new URLSearchParams(params);
+    next.delete("error");
+    setParams(next, { replace: true });
+  }, [params, setParams]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,38 +49,11 @@ export default function Login() {
     return () => controller.abort();
   }, []);
 
-  const submit = async (form: LoginForm) => {
-    try {
-      setError("");
-      setConnecting(true);
-      await waitForAuthApi();
-      setConnecting(false);
-      const { data } = await api.post("/auth/login", form);
-      login(data.access_token, data.refresh_token, data.user);
-      toast.success("Logged in successfully");
-      navigate("/", { replace: true });
-    } catch (error) {
-      const message = errorMessage(error, "Could not sign in. Try again.");
-      setError(message);
-      toast.error(message);
-    } finally {
-      setConnecting(false);
-    }
-  };
-
   if (isAuthenticated) return <Navigate to="/" replace />;
   return (
     <AuthLayout>
       <h1>Sign in to Pulse</h1>
       <p>Pick up your conversations where you left off.</p>
-      {(error || params.get("error")) && (
-        <div
-          role="alert"
-          className="dui-alert dui-alert-error pulse-auth-error"
-        >
-          {error || params.get("error")}
-        </div>
-      )}
       <form onSubmit={handleSubmit(submit)} className="space-y-4" noValidate>
         <div>
           <label htmlFor="login-email">Email</label>
@@ -115,18 +97,7 @@ export default function Login() {
             </p>
           )}
         </div>
-        <button
-          type="submit"
-          className="dui-btn dui-btn-primary pulse-primary"
-          disabled={isSubmitting}
-        >
-          {isSubmitting
-            ? connecting
-              ? "Connecting to Pulse…"
-              : "Signing in…"
-            : "Sign in"}
-        </button>
-        {connecting && <p role="status">The server may need a moment to wake up.</p>}
+        <AuthSubmitButton busy={isSubmitting} label="Sign in" busyLabel="Signing in…" />
       </form>
       {providers.length > 0 && (
         <div className="pulse-auth-providers">

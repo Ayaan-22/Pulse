@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { apiBase, errorMessage, waitForAuthApi } from "../lib/api";
+import { apiBase, AUTH_UNAVAILABLE_MESSAGE, errorMessage, waitForAuthApi } from "../lib/api";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -27,8 +27,8 @@ describe("Authentication API readiness", () => {
     vi.useFakeTimers();
     const get = vi.spyOn(axios, "get").mockRejectedValue(new AxiosError("Offline", "ERR_NETWORK"));
 
-    const result = expect(waitForAuthApi()).rejects.toThrow("taking longer than expected");
-    await vi.advanceTimersByTimeAsync(120000);
+    const result = expect(waitForAuthApi()).rejects.toThrow(AUTH_UNAVAILABLE_MESSAGE);
+    await vi.advanceTimersByTimeAsync(65_000);
     await result;
 
     get.mockResolvedValueOnce({ data: { status: "ok" } });

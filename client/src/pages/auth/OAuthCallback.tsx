@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { LoaderCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/useAuthStore";
 import api, { errorMessage } from "../../lib/api";
@@ -19,9 +20,7 @@ export default function OAuthCallback() {
     const error = new URLSearchParams(window.location.search).get("error");
     const failed = (message: string) => {
       toast.error(message, { id: "oauth-error" });
-      navigate("/login?error=" + encodeURIComponent(message), {
-        replace: true,
-      });
+      navigate("/login", { replace: true });
     };
     if (!code) {
       failed(error || "Sign-in request expired. Try again.");
@@ -52,7 +51,10 @@ export default function OAuthCallback() {
   }, [login, navigate]);
   return (
     <div className="pulse-loading" role="status">
-      Completing sign-in…
+      <div>
+        <LoaderCircle className="pulse-spinner" size={24} aria-hidden="true" />
+        <span>Completing sign-in…</span>
+      </div>
     </div>
   );
 }

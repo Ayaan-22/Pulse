@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import type { ReactNode } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { Activity } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 import { useChatStore } from "./store/useChatStore";
 import { useAuthStore } from "./store/useAuthStore";
@@ -23,7 +23,7 @@ function Loading() {
     <div className="pulse-loading" role="status">
       <div>
         <span className="pulse-mark" aria-hidden="true">
-          <Activity size={24} />
+          <LoaderCircle className="pulse-spinner" size={24} />
         </span>
         <span>Loading Pulse…</span>
       </div>

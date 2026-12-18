@@ -350,6 +350,16 @@ body {
   font-size: 0.87rem;
   animation: pulse-enter var(--pulse-speed) var(--pulse-ease) both;
 }
+.pulse-spinner {
+  flex: none;
+  animation: pulse-spin 850ms linear infinite;
+}
+@keyframes pulse-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-spinner { animation: none; }
+}
 .pulse-app :where(button, a, input, textarea):focus-visible,
 .pulse-auth :where(button, a, input):focus-visible,
 .pulse-profile :where(button, a, input, textarea):focus-visible,
@@ -469,6 +479,10 @@ body {
   cursor: default;
   filter: none;
   box-shadow: none;
+}
+.pulse-auth-form .pulse-primary[aria-busy="true"] {
+  opacity: 0.8;
+  cursor: wait;
 }
 :is(.pulse-icon, .pulse-primary):active:not(:disabled) {
   transform: scale(0.94);

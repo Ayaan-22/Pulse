@@ -13,6 +13,10 @@ type SessionRequest = InternalAxiosRequestConfig & {
 };
 const api = axios.create({ baseURL: apiBase, timeout: 20000 });
 
+export const AUTH_TIMEOUT_MS = 65_000;
+export const AUTH_UNAVAILABLE_MESSAGE =
+  "Pulse couldn't connect to the server. Please try again shortly.";
+
 let authApiReady: Promise<void> | undefined;
 
 export function waitForAuthApi() {
@@ -21,7 +25,7 @@ export function waitForAuthApi() {
   // A sleeping API can take longer than a normal request timeout to start.
   // Only retry health checks, since submitting credentials may create a session.
   authApiReady = (async () => {
-    const deadline = Date.now() + 120_000;
+    const deadline = Date.now() + AUTH_TIMEOUT_MS;
     while (Date.now() < deadline) {
       try {
         const { data } = await axios.get<{ status: string }>(
@@ -38,9 +42,7 @@ export function waitForAuthApi() {
           setTimeout(resolve, Math.min(3000, remaining)),
         );
     }
-    throw new Error(
-      "Pulse is taking longer than expected to start. Please try again in a moment.",
-    );
+    throw new Error(AUTH_UNAVAILABLE_MESSAGE);
   })().finally(() => {
     authApiReady = undefined;
   });
