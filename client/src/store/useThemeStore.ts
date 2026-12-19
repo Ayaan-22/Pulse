@@ -58,7 +58,7 @@ export interface ThemeState {
 
 export const createThemeSlice: StateCreator<ThemeState> = (set, get) => ({
   // Default values
-  theme: "dark",
+  theme: "daisy:cupcake",
   fontSize: "medium",
   messageSpacing: "comfortable",
   animations: true,
