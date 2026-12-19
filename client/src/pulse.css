@@ -21,6 +21,7 @@
   --color-error-500: #ac3247;
   --color-info-500: #075da7;
   --pulse-ink: #fff;
+  --pulse-error-ink: #fff;
   --pulse-rail: #f0f5f2;
   --pulse-sent: #dcf5e8;
   --pulse-avatar-bg: #dfede7;
@@ -53,6 +54,7 @@
   --color-error-500: #ffa2ad;
   --color-info-500: #83c7ff;
   --pulse-ink: #10241c;
+  --pulse-error-ink: #331118;
   --pulse-rail: #111a1b;
   --pulse-sent: #23473b;
   --pulse-avatar-bg: #253c37;
@@ -158,6 +160,7 @@
   --color-error-500: oklch(var(--er));
   --color-info-500: oklch(var(--in));
   --pulse-ink: oklch(var(--pc));
+  --pulse-error-ink: oklch(var(--erc));
   --pulse-theme-link: color-mix(
     in oklab,
     var(--color-primary-500) 40%,
@@ -174,11 +177,31 @@
     oklch(var(--a)) 20%,
     var(--color-surface)
   );
+  --pulse-seen: color-mix(
+    in oklab,
+    var(--color-info-500) 50%,
+    var(--color-text-primary)
+  );
   --pulse-record-accent: color-mix(
     in oklab,
     var(--color-error-500) 55%,
     var(--color-text-primary)
   );
+}
+
+/* Keep the original palette surfaces and improve foreground contrast. */
+[data-pulse-daisy][data-theme="aqua"] {
+  --color-text-secondary: var(--color-text-primary);
+  --color-text-tertiary: var(--color-text-primary);
+}
+[data-pulse-daisy][data-theme="garden"] {
+  --pulse-ink: #000;
+}
+[data-pulse-daisy][data-theme="winter"] {
+  --pulse-ink: #fff;
+}
+[data-pulse-daisy]:is([data-theme="autumn"], [data-theme="business"]) {
+  --pulse-error-ink: #fff;
 }
 
 /* Resolve compatibility colors at each theme boundary, including per-chat themes. */
@@ -191,6 +214,8 @@
 [data-pulse-daisy][data-theme] {
   --color-accent: var(--color-primary-500);
   --color-text-inverse: var(--pulse-ink);
+  --pulse-brand-fill: var(--color-primary-500);
+  --pulse-brand-ink: var(--pulse-ink);
   --color-primary-50: color-mix(in srgb, var(--color-primary-500) 8%, var(--color-surface));
   --color-primary-100: color-mix(in srgb, var(--color-primary-500) 16%, var(--color-surface));
   --color-primary-200: color-mix(in srgb, var(--color-primary-500) 30%, var(--color-surface));
@@ -213,6 +238,10 @@
   --wa-bubble-in: var(--color-surface);
   --wa-text-primary: var(--color-text-primary);
   --wa-text-secondary: var(--color-text-secondary);
+}
+[data-pulse-daisy][data-theme="cupcake"] {
+  --pulse-brand-fill: var(--color-secondary-500);
+  --pulse-brand-ink: var(--color-text-primary);
 }
 [data-pulse-daisy="light"][data-theme] {
   color-scheme: light;
@@ -258,7 +287,7 @@ html,
   --fallback-b3: var(--color-surface-hover);
   --fallback-bc: var(--color-text-primary);
   --fallback-er: var(--color-error-500);
-  --fallback-erc: var(--color-text-primary);
+  --fallback-erc: var(--pulse-error-ink);
   --animation-btn: var(--pulse-speed);
   --animation-input: var(--pulse-speed);
 }
@@ -283,9 +312,9 @@ html,
   --pulse-button-ink: var(--pulse-ink);
 }
 .pulse-button.dui-btn-error {
-  --pulse-button-fill: #b92f43;
-  --pulse-button-hover: #9d2135;
-  --pulse-button-ink: white;
+  --pulse-button-fill: var(--color-error-500);
+  --pulse-button-hover: var(--color-error-500);
+  --pulse-button-ink: var(--pulse-error-ink);
 }
 .pulse-button.dui-btn-outline {
   --pulse-button-fill: var(--color-surface);
@@ -405,19 +434,18 @@ html,
   );
   color: var(--pulse-ink);
 }
-[data-pulse-daisy] :is(.pulse-mark, .pulse-primary) {
+[data-pulse-daisy] .pulse-primary {
   background: var(--color-primary-500);
 }
-[data-pulse-daisy][data-theme="cupcake"] .pulse-mark {
-  --pulse-mark-fill: var(--color-secondary-500);
-  background: var(--pulse-mark-fill);
-  color: var(--color-text-primary);
+[data-pulse-daisy] .pulse-mark {
+  background: var(--pulse-brand-fill);
+  color: var(--pulse-brand-ink);
 }
 .pulse-mark {
   width: 42px;
   height: 42px;
   box-shadow:
-    0 5px 15px color-mix(in srgb, var(--pulse-mark-fill, var(--color-primary-500)) 24%, transparent),
+    0 5px 15px color-mix(in srgb, var(--pulse-brand-fill) 24%, transparent),
     inset 0 1px #ffffff30;
 }
 .pulse-rail-items {
@@ -455,9 +483,8 @@ html,
   font-weight: 650;
   box-shadow:
     inset 0 1px #ffffff25,
-    0 5px 14px color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+    0 5px 14px color-mix(in srgb, var(--color-primary-500) var(--pulse-primary-shadow-strength, 14%), transparent);
   transition:
-    filter var(--pulse-speed),
     opacity var(--pulse-speed),
     box-shadow var(--pulse-speed),
     transform var(--pulse-speed) var(--pulse-ease);
@@ -478,13 +505,12 @@ html,
 .pulse-icon.dui-btn:focus:not(:focus-visible) {
   outline: none;
 }
-.pulse-primary:hover {
-  filter: brightness(1.08);
+.pulse-primary:hover:not(:disabled) {
+  --pulse-primary-shadow-strength: 28%;
 }
 .pulse-primary:disabled {
   opacity: 0.42;
   cursor: default;
-  filter: none;
   box-shadow: none;
 }
 .pulse-auth-form .pulse-primary[aria-busy="true"] {
@@ -657,7 +683,7 @@ html,
   object-fit: cover;
 }
 .pulse-avatar-group {
-  background: color-mix(in srgb, #8fa3f3 16%, var(--color-surface));
+  background: color-mix(in srgb, var(--color-secondary-500) 16%, var(--color-surface));
   color: var(--color-text-primary);
 }
 .pulse-avatar-self {
@@ -1331,8 +1357,8 @@ html,
 }
 .pulse-auth-art .pulse-mark,
 .pulse-auth-mobile .pulse-mark {
-  color: var(--pulse-ink);
-  background: var(--color-primary-500);
+  color: var(--pulse-brand-ink);
+  background: var(--pulse-brand-fill);
 }
 .pulse-auth-brand {
   display: inline-flex;
@@ -3050,11 +3076,11 @@ html,
 }
 .pulse-hang-up,
 .pulse-hang-up:hover {
-  color: white;
-  background: #bd343e;
+  color: var(--pulse-error-ink);
+  background: var(--color-error-500);
 }
 .pulse-hang-up:hover {
-  filter: brightness(1.13);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error-500) 28%, transparent);
 }
 
 .pulse-call-header {

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { DEFAULT_ACCENT_SETTING, useThemeStore } from "../store/useThemeStore";
 import { themeAttributes } from "../store/themes";
 
@@ -100,6 +100,35 @@ export function useTheme() {
     gradientFrom,
     gradientTo,
   ]);
+
+  useEffect(() => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!favicon) return;
+
+    const frame = requestAnimationFrame(() => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const fill = rootStyle.getPropertyValue("--pulse-brand-fill").trim();
+      const ink = rootStyle.getPropertyValue("--pulse-brand-ink").trim();
+      if (!fill || !ink) return;
+
+      const namespace = "http://www.w3.org/2000/svg";
+      const icon = document.createElementNS(namespace, "svg");
+      icon.setAttribute("xmlns", namespace);
+      icon.setAttribute("width", "48");
+      icon.setAttribute("height", "48");
+      icon.setAttribute("viewBox", "0 0 48 48");
+      icon.innerHTML = `
+        <rect width="48" height="48" rx="12"/>
+        <path d="M9 25h8l4-11 6 20 4-9h8" fill="none" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round"/>`;
+      icon.querySelector("rect")?.setAttribute("fill", fill);
+      icon.querySelector("path")?.setAttribute("stroke", ink);
+      const href = `data:image/svg+xml,${encodeURIComponent(icon.outerHTML)}`;
+      if (favicon.getAttribute("href") !== href) favicon.href = href;
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [theme, accentColor, customColors]);
 
   return {
     theme,
