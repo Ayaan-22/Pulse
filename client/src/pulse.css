@@ -408,11 +408,16 @@ html,
 [data-pulse-daisy] :is(.pulse-mark, .pulse-primary) {
   background: var(--color-primary-500);
 }
+[data-pulse-daisy][data-theme="cupcake"] .pulse-mark {
+  --pulse-mark-fill: var(--color-secondary-500);
+  background: var(--pulse-mark-fill);
+  color: var(--color-text-primary);
+}
 .pulse-mark {
   width: 42px;
   height: 42px;
   box-shadow:
-    0 5px 15px color-mix(in srgb, var(--color-primary-500) 24%, transparent),
+    0 5px 15px color-mix(in srgb, var(--pulse-mark-fill, var(--color-primary-500)) 24%, transparent),
     inset 0 1px #ffffff30;
 }
 .pulse-rail-items {
