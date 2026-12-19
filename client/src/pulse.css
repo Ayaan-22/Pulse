@@ -234,7 +234,9 @@
   ) {
   color: var(--pulse-theme-link);
 }
-body {
+/* Let daisyUI's [data-theme] font declarations override the Pulse default. */
+html,
+:where(.light, .dark, .midnight, .darker) {
   font-family: "Inter Variable", "Segoe UI", sans-serif;
 }
 /* daisyUI 4 components share Pulse's theme variables, including per-chat accents. */
@@ -1433,14 +1435,23 @@ body {
 .pulse-auth-appearance {
   position: absolute;
   inset: 18px 20px auto auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 36px;
-  height: auto;
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   border-radius: 10px;
   padding: 8px 12px;
   gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pulse-auth-appearance:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-variant);
 }
 .pulse-auth-form {
   width: min(100%, 465px);

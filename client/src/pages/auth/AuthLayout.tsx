@@ -49,10 +49,11 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <section className="pulse-auth-content">
         <button
           type="button"
-          className="dui-btn dui-btn-ghost pulse-auth-appearance"
+          className="pulse-auth-appearance"
+          aria-haspopup="dialog"
           onClick={() => setAppearance(true)}
         >
-          <Palette size={18} /> Appearance
+          <Palette size={18} aria-hidden="true" /> Appearance
         </button>
         <div className="pulse-auth-form pulse-enter">
           <Brand mobile />
