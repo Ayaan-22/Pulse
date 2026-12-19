@@ -116,7 +116,7 @@ export default function ThemePicker({ onClose }: { onClose: () => void }) {
             </button>
           </div>
           {showDaisy ? (
-            <div className="pulse-daisy-gallery pulse-enter">
+            <div className="pulse-daisy-gallery">
               <div className="pulse-theme-search">
                 <Search size={16} aria-hidden="true" />
                 <Input

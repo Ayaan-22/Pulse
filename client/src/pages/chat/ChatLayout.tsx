@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef, Fragment } from "react";
+import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 import { referenceId, useChatStore } from "../../store/useChatStore";
 import { Button } from "../../components/ui/Button";
@@ -143,6 +144,28 @@ function dayLabel(value: string) {
   });
 }
 
+function AppearanceButton({ iconSize }: { iconSize: number }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="pulse-icon"
+        aria-label="Appearance"
+        aria-haspopup="dialog"
+        title="Appearance"
+        onClick={() => setOpen(true)}
+      >
+        <Palette size={iconSize} aria-hidden="true" />
+      </button>
+      {open && createPortal(
+        <ThemePicker onClose={() => setOpen(false)} />,
+        document.body,
+      )}
+    </>
+  );
+}
+
 export default function ChatLayout() {
   const {
     conversations,
@@ -222,7 +245,6 @@ export default function ChatLayout() {
   const groupAdmin = Boolean(
     activeConversation?.admins?.some((id) => referenceId(id) === user?._id),
   );
-  const [showThemePicker, setShowThemePicker] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [showStickerPicker, setShowStickerPicker] = useState(false);
   const [showGifPicker, setShowGifPicker] = useState(false);
@@ -756,15 +778,7 @@ export default function ChatLayout() {
           </button>
         </div>
         <div className="pulse-rail-items pulse-rail-bottom">
-          <button
-            type="button"
-            className="pulse-icon"
-            aria-label="Appearance"
-            title="Appearance"
-            onClick={() => setShowThemePicker(true)}
-          >
-            <Palette size={19} />
-          </button>
+          <AppearanceButton iconSize={19} />
           {isModerator && (
             <Link
               to="/admin"
@@ -1076,13 +1090,7 @@ export default function ChatLayout() {
             >
               <Star size={17} />
             </button>
-            <button
-              className="pulse-icon"
-              aria-label="Appearance"
-              onClick={() => setShowThemePicker(true)}
-            >
-              <Palette size={17} />
-            </button>
+            <AppearanceButton iconSize={17} />
             <Link to="/profile" className="pulse-icon" aria-label="My profile">
               <Settings size={17} />
             </Link>
@@ -2015,9 +2023,6 @@ export default function ChatLayout() {
         </Dialog>
       )}
 
-      {showThemePicker && (
-        <ThemePicker onClose={() => setShowThemePicker(false)} />
-      )}
       {showGroupSettings && activeConversation?.type === "group" && (
         <GroupSettings
           conversationId={activeConversation._id}

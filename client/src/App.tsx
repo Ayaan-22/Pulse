@@ -6,6 +6,7 @@ import { LoaderCircle } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 import { useChatStore } from "./store/useChatStore";
 import { useAuthStore } from "./store/useAuthStore";
+import { useThemeStore } from "./store/useThemeStore";
 import Login from "./pages/auth/Login";
 import "./pulse.css";
 import { useTheme } from "./hooks/useTheme";
@@ -36,10 +37,15 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   return isAuthenticated ? <>{children}</> : <Login />;
 }
 
+function ThemeEffects() {
+  useTheme();
+  return null;
+}
+
 function App() {
   const { checkAuth, user } = useAuthStore();
   const accountId = user?._id;
-  const { animations } = useTheme();
+  const animations = useThemeStore((state) => state.animations);
 
   useEffect(() => {
     checkAuth();
@@ -56,6 +62,7 @@ function App() {
       reducedMotion={animations ? "user" : "always"}
       transition={animations ? undefined : { duration: 0 }}
     >
+      <ThemeEffects />
       <BrowserRouter>
         <Toaster
           position="top-center"

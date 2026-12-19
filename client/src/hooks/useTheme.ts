@@ -144,12 +144,12 @@ export function useThemeClasses() {
  * Hook to get per-chat theme if set
  */
 export function useChatTheme(conversationId?: string) {
-  const { chatThemes, chatAccent } = useThemeStore();
-
-  const chatTheme = conversationId ? chatThemes[conversationId] : undefined;
-  const chatAccentColor = conversationId
-    ? chatAccent[conversationId]
-    : undefined;
+  const chatTheme = useThemeStore((state) =>
+    conversationId ? state.chatThemes[conversationId] : undefined,
+  );
+  const chatAccentColor = useThemeStore((state) =>
+    conversationId ? state.chatAccent[conversationId] : undefined,
+  );
 
   return {
     attributes: chatTheme ? themeAttributes(chatTheme) : undefined,

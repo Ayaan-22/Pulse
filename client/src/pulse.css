@@ -2513,6 +2513,10 @@ html,
 .pulse-dialog:has(.pulse-appearance) {
   width: min(calc(100% - 28px), 920px);
 }
+.pulse-dialog:has(.pulse-appearance):not([data-closing]),
+.pulse-dialog:has(.pulse-appearance):not([data-closing])::backdrop {
+  animation-duration: 140ms;
+}
 .pulse-appearance fieldset {
   min-width: 0;
 }
@@ -2541,9 +2545,6 @@ html,
   border: 1px solid var(--color-border);
   border-radius: 11px;
   background: var(--color-background);
-  transition:
-    border-color var(--pulse-speed),
-    background var(--pulse-speed);
 }
 .pulse-theme-option:hover,
 .pulse-theme-option[aria-pressed="true"] {

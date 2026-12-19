@@ -217,17 +217,6 @@
     color: var(--color-text-primary);
     margin: 0;
     padding: 0;
-    transition:
-      background-color 300ms ease-in-out,
-      color 300ms ease-in-out;
-  }
-
-  /* Smooth theme transitions */
-  * {
-    transition-property:
-      background-color, border-color, color, fill, stroke, box-shadow;
-    transition-duration: 300ms;
-    transition-timing-function: ease-in-out;
   }
 
   /* Focus styles for accessibility */
