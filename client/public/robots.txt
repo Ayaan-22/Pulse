@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pulse-ayaan22-web.onrender.com/sitemap.xml

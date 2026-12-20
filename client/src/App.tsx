@@ -8,6 +8,7 @@ import { useChatStore } from "./store/useChatStore";
 import { useAuthStore } from "./store/useAuthStore";
 import { useThemeStore } from "./store/useThemeStore";
 import Login from "./pages/auth/Login";
+import { RouteMeta } from "./components/Seo/RouteMeta";
 import "./pulse.css";
 import { useTheme } from "./hooks/useTheme";
 
@@ -64,6 +65,7 @@ function App() {
     >
       <ThemeEffects />
       <BrowserRouter>
+        <RouteMeta />
         <Toaster
           position="top-center"
           containerStyle={{ top: 16, left: 12, right: 12 }}
